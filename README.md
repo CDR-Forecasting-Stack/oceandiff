@@ -165,8 +165,7 @@ CoastDiff model.
   100,000 training patches (2020-01-01 to 2021-12-28) and 10,000 test patches (2019-10-20 to
   2019-12-31).
 - **Coarse input:** the X-SHiELD fields were put on the 0.25 degree cell-centre grid and smoothed with a
-  per-band Gaussian filter (sigma 0.2-1.5 coarse pixels, chosen per band to match the spectral shape of
-  ERA5). Temperature `t2m` was instead built from the high-resolution 2 m air temperature: Gaussian blur
+  per-band low pass filter. Temperature `t2m` was instead built from the high-resolution 2 m air temperature: low pass filter
   (sigma 7.2 high-resolution pixels), then conservative regridding (xESMF) 8 x 8 -> 1. ERA5 is never
   filtered at inference.
 - **Training length:** regression network 8,000,040 samples; diffusion model 60,000,000 samples.
