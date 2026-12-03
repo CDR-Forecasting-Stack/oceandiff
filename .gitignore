@@ -179,3 +179,13 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# macOS
+.DS_Store
+
+# Model weights (published on Zenodo, downloaded on first use)
+*.mdlus
+*.pt
+
+# Local copy of the global v3 training/checkpoint package (not part of this repo)
+global_model_v3_aicr_checkpoints/
