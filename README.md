@@ -6,6 +6,14 @@ produces 1/32 degree (~3.5 km) fields of six surface variables from ERA5 (0.25 d
 two-stage CorrDiff model: a deterministic regression network followed by a diffusion model that
 restores small-scale detail.
 
+![Animation of 10 m wind speed and direction during Hurricane Isaias in the northern Gulf of Mexico: ERA5 input, CoastDiff and OceanDiff output, and each model's difference from ERA5](docs/images/oceandiff_wind_isaias.gif)
+
+*Hurricane Isaias: hourly 10 m wind speed and direction, 2026-10-08 00:00 to 2026-10-10 23:00 UTC.
+Top: the ERA5 input (~25 km), the regional
+[CoastDiff](https://github.com/CDR-Forecasting-Stack/coastdiff) model (~3 km) and OceanDiff (~3.5 km).
+Bottom: each model minus interpolated ERA5. One ensemble member per model; × marks the ERA5 pressure
+minimum.*
+
 - **Input:** ERA5 only, read live from the public ARCO ERA5 archive. Nothing to download beforehand.
 - **Output:** one NetCDF file per hour, with the deterministic prediction and a diffusion ensemble.
 - **Inference only:** no training or test data is included.
